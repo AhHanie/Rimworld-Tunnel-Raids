@@ -18,7 +18,9 @@ namespace Tunnel_Raids
             {
                 LongEventHandler.ExecuteWhenFinished(WriteSettings);
             }
-            new Harmony("sk.tunnelraids").PatchAll();
+            Harmony harmony = new Harmony("sk.tunnelraids");
+            harmony.PatchAll();
+            WorldDominationRaidCompatibility.Patch(harmony);
         }
 
         public override string SettingsCategory()

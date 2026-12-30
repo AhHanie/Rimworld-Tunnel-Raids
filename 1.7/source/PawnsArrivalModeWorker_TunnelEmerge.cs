@@ -13,7 +13,7 @@ namespace Tunnel_Raids
 
         public override bool CanUseWith(IncidentParms parms)
         {
-            if (!base.CanUseWith(parms))
+            if (WorldDominationRaidCompatibility.SuppressesTunnelArrival(parms) || !base.CanUseWith(parms))
             {
                 return false;
             }

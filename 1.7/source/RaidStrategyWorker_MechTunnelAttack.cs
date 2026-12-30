@@ -26,7 +26,8 @@ namespace Tunnel_Raids
 
         public override bool CanUseWith(IncidentParms parms, PawnGroupKindDef groupKind)
         {
-            if (!ModSettings.enableMechanoidTunnelRaids || TunnelerKind == null)
+            if (WorldDominationRaidCompatibility.SuppressesTunnelArrival(parms)
+                || !ModSettings.enableMechanoidTunnelRaids || TunnelerKind == null)
             {
                 return false;
             }
